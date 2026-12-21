@@ -5,6 +5,9 @@ import dotenv from "dotenv";
 import { pricingCatalogue } from "./services/pricing/catalogue.js";
 import { calculateTotalCost } from "./services/calculations/costCalculator.js";
 import { z } from "zod";
+import {
+  recommendModelDowngrades,
+} from "./services/optimization/modelDowngrade.js";
 
 dotenv.config();
 
@@ -75,6 +78,37 @@ app.post("/api/calculate", (req, res) => {
         error instanceof Error
           ? error.message
           : "Unable to calculate workload costs",
+    });
+  }
+});
+
+app.post("/api/optimize/model-downgrade", (req, res) => {
+  const validation = calculateRequestSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      errors: validation.error.flatten(),
+    });
+  }
+
+  try {
+    const recommendations = recommendModelDowngrades(
+      validation.data.workloads
+    );
+
+    return res.status(200).json({
+      success: true,
+      strategy: "model-downgrade",
+      recommendations,
+    });
+  } catch (error) {
+    return res.status(422).json({
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to generate recommendations",
     });
   }
 });

@@ -1,3 +1,10 @@
+export type QualityTier = "basic" | "standard" | "high";
+
+export const qualityTierRank: Record<QualityTier, number> = {
+  basic: 1,
+  standard: 2,
+  high: 3,
+};
 
 export type ModelPricing = {
   provider: string;
@@ -8,6 +15,7 @@ export type ModelPricing = {
   currency: "USD";
   sourceUrl: string;
   lastVerified: string;
+  qualityTier: QualityTier;
 };
 
 export const pricingCatalogue: ModelPricing[] = [
@@ -20,6 +28,7 @@ export const pricingCatalogue: ModelPricing[] = [
     currency: "USD",
     sourceUrl: "https://developers.openai.com/api/docs/pricing",
     lastVerified: "2026-12-22",
+    qualityTier: "basic",
   },
   {
     provider: "openai",
@@ -30,6 +39,7 @@ export const pricingCatalogue: ModelPricing[] = [
     currency: "USD",
     sourceUrl: "https://developers.openai.com/api/docs/pricing",
     lastVerified: "2026-12-22",
+    qualityTier: "standard",
   },
   {
     provider: "anthropic",
@@ -40,6 +50,7 @@ export const pricingCatalogue: ModelPricing[] = [
     currency: "USD",
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
     lastVerified: "2026-12-22",
+    qualityTier: "high",
   },
   {
     provider: "anthropic",
@@ -50,6 +61,7 @@ export const pricingCatalogue: ModelPricing[] = [
     currency: "USD",
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
     lastVerified: "2026-12-22",
+    qualityTier: "basic",
   },
 ];
 
