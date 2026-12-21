@@ -1,0 +1,65 @@
+
+export type ModelPricing = {
+  provider: string;
+  modelId: string;
+  inputPricePerMillion: number;
+  outputPricePerMillion: number;
+  cachedInputPricePerMillion?: number;
+  currency: "USD";
+  sourceUrl: string;
+  lastVerified: string;
+};
+
+export const pricingCatalogue: ModelPricing[] = [
+  {
+    provider: "openai",
+    modelId: "gpt-6-luna",
+    inputPricePerMillion: 0.10,
+    outputPricePerMillion: 0.50,
+    cachedInputPricePerMillion: 0.01,
+    currency: "USD",
+    sourceUrl: "https://developers.openai.com/api/docs/pricing",
+    lastVerified: "2026-12-22",
+  },
+  {
+    provider: "openai",
+    modelId: "gpt-6.1-terra",
+    inputPricePerMillion: 1.00,
+    outputPricePerMillion: 5.00,
+    cachedInputPricePerMillion: 0.05,
+    currency: "USD",
+    sourceUrl: "https://developers.openai.com/api/docs/pricing",
+    lastVerified: "2026-12-22",
+  },
+  {
+    provider: "anthropic",
+    modelId: "claude-sonnet-5-6",
+    inputPricePerMillion: 2.00,
+    outputPricePerMillion: 10.00,
+    cachedInputPricePerMillion: 0.10,
+    currency: "USD",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
+    lastVerified: "2026-12-22",
+  },
+  {
+    provider: "anthropic",
+    modelId: "claude-haiku-5-5",
+    inputPricePerMillion: 0.10,
+    outputPricePerMillion: 0.50,
+    cachedInputPricePerMillion: 0.01,
+    currency: "USD",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
+    lastVerified: "2026-12-22",
+  },
+];
+
+export function findModelPricing(
+  provider: string,
+  modelId: string
+): ModelPricing | undefined {
+  return pricingCatalogue.find(
+    (item) =>
+      item.provider.toLowerCase() === provider.toLowerCase() &&
+      item.modelId.toLowerCase() === modelId.toLowerCase()
+  );
+}

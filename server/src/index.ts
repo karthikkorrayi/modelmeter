@@ -2,11 +2,18 @@ import { workloadSchema } from "./schemas/workload.schema.js";
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import { pricingCatalogue } from "./services/pricing/catalogue.js";
+import { calculateTotalCost } from "./services/calculations/costCalculator.js";
+import { z } from "zod";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 4000;
+
+const calculateRequestSchema = z.object({
+  workloads: z.array(workloadSchema).min(1),
+});
 
 app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
 app.use(express.json());
@@ -33,6 +40,43 @@ app.post("/api/workloads/validate", (req, res) => {
     message: "Workload validated successfully",
     workload: result.data,
   });
+});
+
+app.get("/api/pricing", (_req, res) => {
+  res.json({
+    currency: "USD",
+    models: pricingCatalogue,
+  });
+});
+
+app.post("/api/calculate", (req, res) => {
+  const validation = calculateRequestSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      errors: validation.error.flatten(),
+    });
+  }
+
+  try {
+    const result = calculateTotalCost(
+      validation.data.workloads
+    );
+
+    return res.status(200).json({
+      success: true,
+      calculation: result,
+    });
+  } catch (error) {
+    return res.status(422).json({
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to calculate workload costs",
+    });
+  }
 });
 
 app.listen(PORT, () => {
