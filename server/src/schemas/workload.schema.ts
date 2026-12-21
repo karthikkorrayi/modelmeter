@@ -46,6 +46,11 @@ export const workloadSchema = z.object({
     .max(100)
     .default(0),
 
+  estimatedCacheHitRatePercentage: z.number()
+    .min(0)
+    .max(100)
+    .default(80),
+
   batchEligiblePercentage: z.number()
     .min(0)
     .max(100)

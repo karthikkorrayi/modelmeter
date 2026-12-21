@@ -9,6 +9,10 @@ import {
   recommendModelDowngrades,
 } from "./services/optimization/modelDowngrade.js";
 
+import {
+  calculatePromptCaching,
+} from "./services/optimization/promptCaching.js";
+
 dotenv.config();
 
 const app = express();
@@ -109,6 +113,37 @@ app.post("/api/optimize/model-downgrade", (req, res) => {
         error instanceof Error
           ? error.message
           : "Unable to generate recommendations",
+    });
+  }
+});
+
+app.post("/api/optimize/prompt-caching", (req, res) => {
+  const validation = calculateRequestSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      errors: validation.error.flatten(),
+    });
+  }
+
+  try {
+    const recommendations = calculatePromptCaching(
+      validation.data.workloads
+    );
+
+    return res.status(200).json({
+      success: true,
+      strategy: "prompt-caching",
+      recommendations,
+    });
+  } catch (error) {
+    return res.status(422).json({
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to calculate prompt caching savings",
     });
   }
 });

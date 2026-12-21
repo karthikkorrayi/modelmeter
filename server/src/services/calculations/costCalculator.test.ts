@@ -9,16 +9,17 @@ import {
 import type { Workload } from "../../schemas/workload.schema.js";
 
 const supportWorkload: Workload = {
-  name: "Customer Support Chat",
-  taskType: "chat",
-  provider: "openai",
-  modelId: "gpt-6-luna",
-  monthlyRequests: 100_000,
-  avgInputTokens: 1_200,
-  avgOutputTokens: 400,
-  repeatedPrefixPercentage: 30,
-  batchEligiblePercentage: 20,
-  qualityRequirement: "standard",
+    name: "Customer Support Chat",
+    taskType: "chat",
+    provider: "openai",
+    modelId: "gpt-6-luna",
+    monthlyRequests: 100000,
+    avgInputTokens: 1200,
+    avgOutputTokens: 400,
+    repeatedPrefixPercentage: 30,
+    batchEligiblePercentage: 20,
+    qualityRequirement: "standard",
+    estimatedCacheHitRatePercentage: 0
 };
 
 describe("calculateTotalCost", () => {

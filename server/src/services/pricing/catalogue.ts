@@ -16,6 +16,7 @@ export type ModelPricing = {
   sourceUrl: string;
   lastVerified: string;
   qualityTier: QualityTier;
+  cacheWritePricePerMillion?: number;
 };
 
 export const pricingCatalogue: ModelPricing[] = [

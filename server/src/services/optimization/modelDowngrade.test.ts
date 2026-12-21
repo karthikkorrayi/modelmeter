@@ -5,16 +5,17 @@ import { recommendModelDowngrades } from "./modelDowngrade.js";
 import type { Workload } from "../../schemas/workload.schema.js";
 
 const workload: Workload = {
-  name: "Customer support chatbot",
-  taskType: "chat",
-  provider: "openai",
-  modelId: "gpt-6.1-terra",
-  monthlyRequests: 100_000,
-  avgInputTokens: 1000,
-  avgOutputTokens: 500,
-  repeatedPrefixPercentage: 0,
-  batchEligiblePercentage: 0,
-  qualityRequirement: "basic",
+    name: "Customer support chatbot",
+    taskType: "chat",
+    provider: "openai",
+    modelId: "gpt-6.1-terra",
+    monthlyRequests: 100000,
+    avgInputTokens: 1000,
+    avgOutputTokens: 500,
+    repeatedPrefixPercentage: 0,
+    batchEligiblePercentage: 0,
+    qualityRequirement: "basic",
+    estimatedCacheHitRatePercentage: 0
 };
 
 describe("Model downgrade recommendations", () => {
