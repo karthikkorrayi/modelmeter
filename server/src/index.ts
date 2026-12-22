@@ -21,6 +21,10 @@ import {
   recommendModelRoutes,
 } from "./services/optimization/modelRouting.js";
 
+import {
+  calculateMeterlineCommittedCapacity,
+} from "./services/optimization/meterlineCommittedCapacity.js";
+
 
 dotenv.config();
 
@@ -218,6 +222,46 @@ app.post("/api/optimize/model-routing", (req, res) => {
     });
   }
 });
+
+
+const meterlineRequestSchema = z.object({
+  eligibleMonthlySpend: z.number().finite().min(0),
+});
+
+app.post(
+  "/api/optimize/meterline-committed-capacity",
+  (req, res) => {
+    const validation = meterlineRequestSchema.safeParse(req.body);
+
+    if (!validation.success) {
+      return res.status(400).json({
+        success: false,
+        errors: validation.error.flatten(),
+      });
+    }
+
+    try {
+      const recommendation =
+        calculateMeterlineCommittedCapacity(
+          validation.data.eligibleMonthlySpend
+        );
+
+      return res.status(200).json({
+        success: true,
+        recommendation,
+      });
+    } catch (error) {
+      return res.status(422).json({
+        success: false,
+        message:
+          error instanceof Error
+            ? error.message
+            : "Unable to calculate Meterline committed capacity",
+      });
+    }
+  }
+);
+
 
 app.listen(PORT, () => {
   console.log(`ModelMeter API running at http://localhost:${PORT}`);
