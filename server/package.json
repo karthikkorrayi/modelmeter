@@ -7,7 +7,7 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "tsx --test src/services/calculations/costCalculator.test.ts src/schemas/workload.schema.test.ts src/services/optimization/modelDowngrade.test.ts src/services/optimization/promptCaching.test.ts"  
+    "test": "tsx --test src/services/calculations/costCalculator.test.ts src/schemas/workload.schema.test.ts src/services/optimization/modelDowngrade.test.ts src/services/optimization/promptCaching.test.ts src/services/optimization/batchProcessing.test.ts"  
   },
   "keywords": [],
   "author": "",

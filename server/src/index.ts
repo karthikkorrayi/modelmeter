@@ -13,6 +13,10 @@ import {
   calculatePromptCaching,
 } from "./services/optimization/promptCaching.js";
 
+import {
+  calculateBatchProcessing,
+} from "./services/optimization/batchProcessing.js";
+
 dotenv.config();
 
 const app = express();
@@ -144,6 +148,37 @@ app.post("/api/optimize/prompt-caching", (req, res) => {
         error instanceof Error
           ? error.message
           : "Unable to calculate prompt caching savings",
+    });
+  }
+});
+
+app.post("/api/optimize/batch-processing", (req, res) => {
+  const validation = calculateRequestSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      errors: validation.error.flatten(),
+    });
+  }
+
+  try {
+    const recommendations = calculateBatchProcessing(
+      validation.data.workloads
+    );
+
+    return res.status(200).json({
+      success: true,
+      strategy: "batch-processing",
+      recommendations,
+    });
+  } catch (error) {
+    return res.status(422).json({
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to calculate batch processing savings",
     });
   }
 });
