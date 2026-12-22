@@ -1,3 +1,4 @@
+import type { Workload } from "../../schemas/workload.schema.js";
 export type QualityTier = "basic" | "standard" | "high";
 
 export const qualityTierRank: Record<QualityTier, number> = {
@@ -19,6 +20,7 @@ export type ModelPricing = {
   cacheWritePricePerMillion?: number;
   batchInputPricePerMillion?: number;
   batchOutputPricePerMillion?: number;
+  supportedTaskTypes?: Workload["taskType"][];
 };
 
 export const pricingCatalogue: ModelPricing[] = [
@@ -34,6 +36,13 @@ export const pricingCatalogue: ModelPricing[] = [
     sourceUrl: "https://developers.openai.com/api/docs/pricing",
     lastVerified: "2026-12-22",
     qualityTier: "basic",
+    supportedTaskTypes: [
+      "chat",
+      "classification",
+      "summarization",
+      "extraction",
+      "rag",
+    ],
   },
   {
     provider: "openai",
@@ -47,6 +56,12 @@ export const pricingCatalogue: ModelPricing[] = [
     sourceUrl: "https://developers.openai.com/api/docs/pricing",
     lastVerified: "2026-12-22",
     qualityTier: "standard",
+    supportedTaskTypes: [
+      "chat",
+      "summarization",
+      "extraction",
+      "agentic",
+    ],
   },
   {
     provider: "anthropic",
@@ -60,6 +75,14 @@ export const pricingCatalogue: ModelPricing[] = [
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
     lastVerified: "2026-12-22",
     qualityTier: "high",
+    supportedTaskTypes: [
+      "chat",
+      "summarization",
+      "extraction",
+      "coding",
+      "rag",
+      "agentic",
+    ],
   },
   {
     provider: "anthropic",
@@ -73,6 +96,12 @@ export const pricingCatalogue: ModelPricing[] = [
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
     lastVerified: "2026-12-22",
     qualityTier: "basic",
+    supportedTaskTypes: [
+      "chat",
+      "classification",
+      "summarization",
+      "extraction",
+    ],
   },
 ];
 

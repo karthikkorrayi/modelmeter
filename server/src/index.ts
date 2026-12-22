@@ -17,6 +17,11 @@ import {
   calculateBatchProcessing,
 } from "./services/optimization/batchProcessing.js";
 
+import {
+  recommendModelRoutes,
+} from "./services/optimization/modelRouting.js";
+
+
 dotenv.config();
 
 const app = express();
@@ -179,6 +184,37 @@ app.post("/api/optimize/batch-processing", (req, res) => {
         error instanceof Error
           ? error.message
           : "Unable to calculate batch processing savings",
+    });
+  }
+});
+
+app.post("/api/optimize/model-routing", (req, res) => {
+  const validation = calculateRequestSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      errors: validation.error.flatten(),
+    });
+  }
+
+  try {
+    const recommendations = recommendModelRoutes(
+      validation.data.workloads
+    );
+
+    return res.status(200).json({
+      success: true,
+      strategy: "model-routing",
+      recommendations,
+    });
+  } catch (error) {
+    return res.status(422).json({
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to generate model routing recommendations",
     });
   }
 });
