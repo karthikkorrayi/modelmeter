@@ -2,6 +2,8 @@
 import { useState } from "react";
 import "./App.css";
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+
 type Workload = {
   name: string;
   taskType: string;
@@ -89,7 +91,7 @@ function App() {
     setError("");
 
     try {
-      const response = await fetch("/api/workloads/validate", {
+      const response =await fetch(`${API_BASE_URL}/api/workloads/validate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(workload),
@@ -120,7 +122,7 @@ function App() {
     setAnalysis(null);
 
     try {
-      const response = await fetch("/api/optimize", {
+      const response = await fetch(`${API_BASE_URL}/api/optimize`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ workloads }),
