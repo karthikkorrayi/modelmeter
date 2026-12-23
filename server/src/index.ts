@@ -26,6 +26,11 @@ import {
 } from "./services/optimization/meterlineCommittedCapacity.js";
 
 
+import {
+  calculateUnifiedOptimization,
+} from "./services/optimization/unifiedOptimization.js";
+
+
 dotenv.config();
 
 const app = express();
@@ -261,6 +266,37 @@ app.post(
     }
   }
 );
+
+
+app.post("/api/optimize", (req, res) => {
+  const validation = calculateRequestSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      errors: validation.error.flatten(),
+    });
+  }
+
+  try {
+    const result = calculateUnifiedOptimization(
+      validation.data.workloads
+    );
+
+    return res.status(200).json({
+      success: true,
+      optimization: result,
+    });
+  } catch (error) {
+    return res.status(422).json({
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to calculate unified optimization",
+    });
+  }
+});
 
 
 app.listen(PORT, () => {
