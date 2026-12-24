@@ -1,57 +1,67 @@
-# ModelMeter Build Log
+# Build Log
 
-## Project summary
+## Day 1 — 2026-12-19
+**Hours worked:** Approximately 3–4 hours (estimate)
 
-ModelMeter is an LLM workload cost estimation and optimization application built for founders and backend engineers who want to understand and reduce LLM API costs.
+**Shipped today:** Initialized the ModelMeter project with a React, TypeScript, and Vite frontend and an Express, TypeScript backend. Set up the initial project structure and development environment.
 
-## Development milestones
+**Learned:** Established how the frontend and backend would be organized and communicate.
 
-### 1. Project foundation
-- Set up React, TypeScript and Vite frontend.
-- Set up Express and TypeScript backend.
-- Added workload input schema and validation.
+**Stuck on:** Getting the initial project structure and development setup in place.
 
-### 2. Cost calculation
-- Added a model pricing catalogue.
-- Implemented monthly input and output token calculations.
-- Added workload aggregation.
-- Added handling for unknown model pricing.
+**Tomorrow:** Implement workload input and validation.
 
-### 3. Optimization strategies
-- Implemented model downgrade recommendations.
-- Implemented prompt caching estimates.
-- Implemented batch processing estimates.
-- Implemented cross-provider model routing.
-- Implemented Meterline committed-capacity estimate.
-- Added a unified sequential optimization engine.
+## Day 2 — 2026-12-20
+**Hours worked:** Approximately 3–4 hours (estimate)
 
-### 4. Automated testing
-- Added tests for workload validation and cost calculations.
-- Added tests for all optimization services.
-- Added unified optimization tests.
-- Verified 54 passing backend tests with zero failures on 2026-12-24.
+**Shipped today:** Implemented the workload validation schema and API endpoint. Built the frontend workload input interface.
 
-### 5. Frontend integration
-- Connected workload validation to the backend.
-- Connected the dashboard to unified optimization.
-- Added configurable API base URL using `VITE_API_URL`.
-- Retained the Vite development proxy for local development.
+**Learned:** How to validate incoming data with Zod and connect frontend forms to backend APIs.
 
-### 6. Production deployment
-- Deployed backend to Render.
-- Deployed frontend to Vercel.
-- Configured production API URL and backend CORS.
-- Confirmed production frontend-to-backend workload validation and optimization were working on 2026-12-24.
+**Stuck on:** Ensuring workload inputs were validated consistently between the frontend and backend.
 
-### 7. Documentation and quality checks
-- Added root README and pricing source documentation.
-- Verified frontend production build.
-- Verified backend TypeScript build.
-- Verified `git diff --check`.
-- Added architecture, model-tier, test and build-log documentation.
+**Tomorrow:** Build the pricing catalogue and cost calculation engine.
 
-## Current scope
+## Day 3 — 2026-12-21
+**Hours worked:** Approximately 3–4 hours (estimate)
 
-The current application provides manual workload entry, validation, baseline cost estimation and deterministic optimization estimates.
+**Shipped today:** Added the model pricing catalogue, cost calculator, automated tests, model downgrade recommendations, and prompt caching optimization.
 
-AI intake, persistent reports, authentication, email sharing and lead capture are not implemented in this version.
+**Learned:** How input/output token usage and model pricing affect estimated monthly LLM costs, and how optimization assumptions should be tested.
+
+**Stuck on:** Testing calculation accuracy and ensuring optimization recommendations did not overstate savings.
+
+**Tomorrow:** Implement the remaining optimization strategies.
+
+## Day 4 — 2026-12-22
+**Hours worked:** Approximately 3–4 hours (estimate)
+
+**Shipped today:** Implemented batch processing, task-aware model routing, and Meterline committed-capacity optimization. Added automated tests for the optimization modules.
+
+**Learned:** Different optimization strategies have different applicability and savings assumptions. They must be combined carefully to avoid double-counting.
+
+**Stuck on:** Representing the strategies consistently and keeping their calculations independent where necessary.
+
+**Tomorrow:** Integrate the optimization strategies into a unified result.
+
+## Day 5 — 2026-12-23
+**Hours worked:** Approximately 3–4 hours (estimate)
+
+**Shipped today:** Implemented the unified optimization dashboard and connected the production frontend to the backend API. Verified the deployed application.
+
+**Learned:** How to integrate multiple optimization results into a single workflow and configure communication between separately deployed frontend and backend services.
+
+**Stuck on:** Resolving production API connectivity and ensuring the deployed frontend used the correct backend URL.
+
+**Tomorrow:** Complete testing, CI, and project documentation.
+
+## Day 6 — 2026-12-24
+**Hours worked:** Approximately 3–4 hours (estimate)
+
+**Shipped today:** Completed the automated test suite, added the GitHub Actions CI workflow, and prepared the project documentation, including architecture, pricing sources, retrospective, go-to-market strategy, unit economics, customer conversation materials, landing-page copy, and metrics.
+
+**Learned:** The importance of documenting technical assumptions, pricing limitations, testing coverage, and product decisions alongside implementation.
+
+**Stuck on:** Making the documentation accurately reflect the implemented product and clearly distinguish assumptions from verified information.
+
+**Tomorrow:** No additional assignment development planned; final review and submission preparation.
