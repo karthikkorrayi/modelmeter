@@ -198,14 +198,14 @@ The backend test suite covers workload validation, cost calculations, optimizati
 The frontend supports a configurable backend URL through:
 
 ```env
-VITE_API_URL=https://your-backend-service.example.com
+VITE_API_URL=https://modelmeter-api-f5aw.onrender.com
 ```
 
 The backend supports:
 
 ```env
 PORT=4000
-CLIENT_URL=https://your-frontend-domain.example.com
+CLIENT_URL=https://modelmeter-bry6g.vercel.app
 ```
 
 For production deployment, configure the frontend and backend URLs in the respective hosting providers. Do not commit production secrets or environment files.
